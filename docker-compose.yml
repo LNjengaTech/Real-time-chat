@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: flashchat-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: flashchat_user
+      POSTGRES_PASSWORD: flashchat_password
+      POSTGRES_DB: flashchat
+    ports:
+      - "5433:5432"
+    volumes:
+      - flashchat-pg-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: flashchat-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - flashchat-redis-data:/data
+    command: redis-server --save 60 1 --loglevel warning
+
+volumes:
+  flashchat-pg-data:
+  flashchat-redis-data:
